@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Validation</title>
+
+    <script>
+        function validateForm() {
+            var name = document.getElementById("name").value;
+            var password = document.getElementById("password").value;
+
+            // Validate Name
+            var namePattern = /^[A-Za-z]+$/;
+
+            if (name.length < 6 || !namePattern.test(name)) {
+                alert("Name must contain only alphabets and be at least 6 characters long.");
+                return false;
+            }
+
+            // Validate Password
+            if (password.length < 6) {
+                alert("Password must be at least 6 characters long.");
+                return false;
+            }
+
+            alert("Form submitted successfully!");
+            return false;
+        }
+    </script>
+</head>
+
+<body>
+
+    <h2 align="center">Name and Password Validation</h2>
+
+    <form onsubmit="return validateForm()">
+
+        <table align="center" cellpadding="8">
+
+            <tr>
+                <td>Name:</td>
+                <td>
+                    <input type="text" id="name" required>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Password:</td>
+                <td>
+                    <input type="password" id="password" required>
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="2" align="center">
+                    <input type="submit" value="Submit">
+                    <input type="reset" value="Reset">
+                </td>
+            </tr>
+
+        </table>
+
+    </form>
+
+</body>
+</html>
+
+Of 6
